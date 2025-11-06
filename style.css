@@ -1,0 +1,228 @@
+/* --- Root Variables (Palet Warna Mistis) --- */
+:root {
+    --bg-dark-space: #00041a;
+    --bg-portal: rgba(10, 5, 40, 0.7); /* Latar belakang semi-transparan */
+    --accent-glow: #00f2ff;
+    --accent-glow-darker: #00b0b9;
+    --text-primary: #ffffff;
+    --text-secondary: #b3c5ff;
+    --font-title: 'Cinzel', serif;
+    --font-body: 'Poppins', sans-serif;
+    --shadow-glow: 0 0 35px rgba(0, 242, 255, 0.3);
+}
+
+/* --- Reset & Pengaturan Dasar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark-space);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    overflow: hidden; /* Mencegah scroll karena animasi background */
+}
+
+/* --- Animasi Background Kosmik --- */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark-space) url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: move-stars 120s linear infinite;
+    z-index: -1;
+}
+
+@keyframes move-stars {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+/* --- Kontainer Utama --- */
+.app-container {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* --- Kartu Portal (Glassmorphism) --- */
+.portal-card {
+    background: var(--bg-portal);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-glow);
+    text-align: center;
+    /* Efek Kaca */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* Animasi Fade In */
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Header di dalam Kartu --- */
+.portal-card header {
+    margin-bottom: 2rem;
+}
+.portal-card h1 {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--accent-glow);
+    text-shadow: 0 0 15px var(--accent-glow);
+    margin-bottom: 0.5rem;
+}
+.portal-card p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* --- Area Input & Tombol --- */
+.input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+#questionInput {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+#questionInput::placeholder {
+    color: rgba(179, 197, 255, 0.6);
+}
+#questionInput:focus {
+    outline: none;
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+}
+
+/* Tombol Utama (Bercahaya) */
+#predictButton, #resetButton {
+    padding: 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--bg-dark-space);
+    background: var(--accent-glow);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+}
+#predictButton:hover, #resetButton:hover {
+    background: var(--text-primary);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.7);
+    transform: translateY(-3px);
+}
+#predictButton:active, #resetButton:active {
+    transform: scale(0.98);
+}
+
+/* --- State Loading (Spinner) --- */
+#loading-state h2 {
+    color: var(--accent-glow);
+    margin: 1.5rem 0 0.5rem;
+}
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(0, 242, 255, 0.2);
+    border-top-color: var(--accent-glow);
+    border-radius: 50%;
+    margin: 0 auto;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- State Hasil/Jawaban --- */
+#result-portal header h3 {
+    font-weight: 300;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+#user-question-display {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-primary);
+}
+.prophecy-area {
+    margin: 2rem 0;
+}
+.prophecy-area h2 {
+    font-family: var(--font-title);
+    color: var(--accent-glow);
+    font-size: 1.3rem;
+    margin: 1rem 0;
+}
+/* Garis pemisah */
+.line {
+    height: 1px;
+    background: linear-gradient(to right, 
+        transparent, 
+        rgba(0, 242, 255, 0.5), 
+        transparent
+    );
+}
+#prophecy-answer-display {
+    font-size: 1.5rem; /* Jawaban dibuat besar */
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 50px;
+}
+#resetButton {
+    background: rgba(0, 242, 255, 0.1);
+    color: var(--accent-glow);
+    border: 1px solid var(--accent-glow);
+}
+#resetButton:hover {
+    background: var(--accent-glow);
+    color: var(--bg-dark-space);
+}
+
+
+/* --- Helper Class --- */
+.hidden {
+    display: none;
+}
+
+/* --- Desain Responsif --- */
+@media (max-width: 600px) {
+    body {
+        padding: 0.5rem;
+        align-items: flex-start;
+        padding-top: 2rem;
+    }
+    .portal-card {
+        padding: 1.5rem;
+    }
+    .portal-card h1 {
+        font-size: 2rem;
+    }
+}
